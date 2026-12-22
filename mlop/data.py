@@ -136,7 +136,7 @@ class Table(Data):
         data = self._dataframe if self._dataframe is not None else data
 
         if data.__class__.__name__ == "DataFrame" and hasattr(data, "to_dict"):
-            self._pd = self._dataframe.to_dict(orient="split")
+            self._pd = data.to_dict(orient="split")
             self._table = self._pd.get("data", [[None]])
             if not (self._col and len(self._col) == len(self._table[0])):
                 self._col = self._pd.get("columns", [])
