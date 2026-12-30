@@ -205,23 +205,13 @@ class Op:
         ]  # TODO: make more efficient
 
     def watch(self, module, **kwargs):
-        from .compat.torch import _watch_torch
+        from .compat.torch import _watch_torch, torch
 
-        if any(
-            b.__module__.startswith(
-                (
-                    "torch.nn",
-                    "lightning.pytorch",
-                    "pytorch_lightning.core.module",
-                    "transformers.models",
-                )
-            )
-            for b in module.__class__.__bases__
-        ):
+        if torch is not None and isinstance(module, torch.nn.Module):
             return _watch_torch(module, op=self, **kwargs)
-        else:
-            logger.error(f"{tag}: unsupported module type {module.__class__.__name__}")
-            return None
+
+        logger.error(f"{tag}: unsupported module type {module.__class__.__name__}")
+        return None
 
     def alert(
         self,
